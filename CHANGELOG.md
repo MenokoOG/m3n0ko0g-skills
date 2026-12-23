@@ -18,6 +18,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 - The receipt code moved from `tools/receipt/` to `skills/receipt/`. Links to
   the old folder need updating.
+- CI runs on Ubuntu 24.04. GitHub's newer default image has no Python 3.9 build.
 
 ### Changed
 
