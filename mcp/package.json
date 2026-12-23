@@ -1,6 +1,6 @@
 {
   "name": "m3n0ko0g-skills-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for the M3n0ko0g free skills library: twelve skills for auditing the AI systems assembled 2021-2026 that nobody inside can explain, audit, or sign off on. Zero dependencies.",
   "license": "Apache-2.0",
   "type": "module",

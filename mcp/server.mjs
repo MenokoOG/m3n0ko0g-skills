@@ -26,7 +26,7 @@ import { randomBytes } from "node:crypto";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SERVER_NAME = "m3n0ko0g-skills";
-const SERVER_VERSION = "1.0.0";
+const SERVER_VERSION = "1.1.0";
 
 /* Protocol versions we can speak, newest first. We echo back the client's
    version when we know it, and otherwise answer with our newest. */
@@ -97,6 +97,9 @@ const AUDIT_ORDER = [
   "sign-off-pack",
 ];
 
+/* A fixed table, so a caller picks a language and can never name a path. */
+const RECEIPT_FILES = { python: "receipt.py", typescript: "receipt.ts" };
+
 function loadLibrary() {
   const dir = findSkillsDir();
   const skills = new Map();
@@ -128,7 +131,17 @@ function loadLibrary() {
     ? readFileSync(traceabilityPath, "utf8").replace(/\r\n/g, "\n")
     : null;
 
-  return { dir, skills, traceability };
+  /* The receipt tool ships as source inside the skills folder. It is optional
+     here: an older copy of the folder without it still serves its skills. */
+  const receiptTool = {};
+  for (const [language, file] of Object.entries(RECEIPT_FILES)) {
+    const path = join(dir, "receipt", file);
+    if (existsSync(path)) {
+      receiptTool[language] = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+    }
+  }
+
+  return { dir, skills, traceability, receiptTool };
 }
 
 const LIB = loadLibrary();
@@ -276,6 +289,19 @@ function toolNewReceipt({ skill: skillName, input, findings, unknowns, recommend
   return lines.join("\n");
 }
 
+/* Returns the source as text. The server never writes or runs it: a person
+   or an agent reads the code first, then decides whether to save it. */
+function toolGetReceiptTool({ language } = {}) {
+  if (typeof language !== "string" || !Object.hasOwn(RECEIPT_FILES, language)) {
+    throw new Error(
+      `get_receipt_tool requires a \`language\`: ${Object.keys(RECEIPT_FILES).join(" or ")}.`,
+    );
+  }
+  const source = LIB.receiptTool[language];
+  if (!source) throw new Error(`${RECEIPT_FILES[language]} is not present in this copy.`);
+  return source;
+}
+
 const TOOLS = [
   {
     name: "list_skills",
@@ -350,6 +376,23 @@ const TOOLS = [
       required: ["skill"],
     },
     handler: toolNewReceipt,
+  },
+  {
+    name: "get_receipt_tool",
+    description:
+      "Read the source of the receipt tool, the reference code that writes, streams and audits skill receipts. One file, no dependencies, Python or TypeScript. Returned as text to read and review before anyone saves it. This server does not write or run it.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        language: {
+          type: "string",
+          enum: ["python", "typescript"],
+          description: "Which implementation to read.",
+        },
+      },
+      required: ["language"],
+    },
+    handler: toolGetReceiptTool,
   },
 ];
 

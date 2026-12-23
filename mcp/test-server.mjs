@@ -134,8 +134,8 @@ async function main() {
   /* tools/list */
   const tools = await send("tools/list", {});
   const names = (tools.result?.tools || []).map((t) => t.name);
-  check("tools/list returns 4 tools", names.length === 4, names.join(","));
-  for (const n of ["list_skills", "get_skill", "search_skills", "new_receipt"]) {
+  check("tools/list returns 5 tools", names.length === 5, names.join(","));
+  for (const n of ["list_skills", "get_skill", "search_skills", "new_receipt", "get_receipt_tool"]) {
     check(`  exposes ${n}`, names.includes(n));
   }
   check(
@@ -231,6 +231,17 @@ async function main() {
   const id1 = rText.match(/id:\s+([0-9a-f]{12})/)?.[1];
   const id2 = (r2.result?.content?.[0]?.text || "").match(/id:\s+([0-9a-f]{12})/)?.[1];
   check("receipt ids are unique per run", id1 && id2 && id1 !== id2, `${id1} vs ${id2}`);
+
+  /* get_receipt_tool */
+  const py = await send("tools/call", { name: "get_receipt_tool", arguments: { language: "python" } });
+  check("get_receipt_tool returns the Python source", (py.result?.content?.[0]?.text || "").includes("def pending_rate"));
+  const ts = await send("tools/call", { name: "get_receipt_tool", arguments: { language: "typescript" } });
+  const tsText = ts.result?.content?.[0]?.text || "";
+  check("get_receipt_tool returns the TypeScript source", !ts.result?.isError && tsText.includes("export"));
+  for (const bad of [undefined, "../../package.json", "constructor"]) {
+    const r = await send("tools/call", { name: "get_receipt_tool", arguments: { language: bad } });
+    check(`get_receipt_tool refuses language ${bad}`, r.result?.isError === true);
+  }
 
   /* resources */
   const res = await send("resources/list", {});

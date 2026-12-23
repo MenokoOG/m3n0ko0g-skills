@@ -218,6 +218,13 @@ function buildMcpBundle() {
     data: readText(join(SKILLS_DIR, "TRACEABILITY.md")),
   });
 
+  for (const file of ["receipt.py", "receipt.ts"]) {
+    entries.push({
+      name: `m3n0ko0g-skills-mcp/skills/receipt/${file}`,
+      data: readText(join(SKILLS_DIR, "receipt", file)),
+    });
+  }
+
   return zip(entries);
 }
 
@@ -266,7 +273,7 @@ const indexJson = JSON.stringify(
       name: "m3n0ko0g-skills-mcp",
       download: "/skills/m3n0ko0g-skills-mcp.zip",
       transport: "stdio",
-      tools: ["list_skills", "get_skill", "search_skills", "new_receipt"],
+      tools: ["list_skills", "get_skill", "search_skills", "new_receipt", "get_receipt_tool"],
     },
     scouts: {
       name: "m3scout",

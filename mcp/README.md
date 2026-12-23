@@ -49,6 +49,7 @@ Restart the client after adding it. Then ask something like *"our RAG gives conf
 | `get_skill` | The full SKILL.md for one skill: method, what to look for, output format, receipt, rules. |
 | `search_skills` | Find the right skill from a description of the problem. Searches names, descriptions and full text, and returns a snippet so the agent can judge relevance before pulling the whole file. |
 | `new_receipt` | Build a compliant run receipt with a fresh random id and a UTC timestamp. `human` always starts at `pending`. |
+| `get_receipt_tool` | The source of the receipt tool in `python` or `typescript`, returned as text so you can read it before saving it. The server does not write or run it. |
 
 ### Resources
 

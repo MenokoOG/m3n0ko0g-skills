@@ -9,7 +9,8 @@
       "list_skills",
       "get_skill",
       "search_skills",
-      "new_receipt"
+      "new_receipt",
+      "get_receipt_tool"
     ]
   },
   "scouts": {

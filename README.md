@@ -21,7 +21,7 @@ That is the normal condition of a legacy AI system. This repo is a method for wo
 | **12 skills** in [`skills/`](skills/) | The methods. Markdown a person or an agent follows. Ten form an audit pass, two are general purpose. | Read the `.SKILL.md`, or load the `.skill` bundle into a client that takes them. |
 | **MCP server** in [`mcp/`](mcp/) | Serves the library over the Model Context Protocol so an agent can search, list and read skills on demand. | `node mcp/server.mjs` |
 | **Two scouts** in [`scouts/`](scouts/) | Deterministic, read-only scanners for Python and TypeScript. They find every model call, prompt, retrieval and logging gap so the skills have evidence to work from. | `python scouts/python/m3scout.py <repo>` or `node scouts/typescript/m3scout.mjs <repo>` |
-| **Receipt tools** in [`tools/receipt/`](tools/receipt/) | Reference implementations of the receipt convention in Python and TypeScript. No dependencies. Write, stream and audit receipts. | `python tools/receipt/receipt.py` or import `receipt.ts` |
+| **Receipt tools** in [`skills/receipt/`](skills/receipt/) | Reference implementations of the receipt convention in Python and TypeScript. No dependencies. Write, stream and audit receipts. | Ask the MCP server for `get_receipt_tool`, or read the source and import it |
 | **FINAL AUTHORITY** in [`games/final-authority/`](games/final-authority/) | A browser game about approving things. You are the human in the loop for a fleet of agents, and you lose by rubber-stamping. One HTML file, no dependencies. | Open `games/final-authority/index.html` |
 
 One rule runs through all of it: **unknown data must increase decision discipline, not model confidence.** Every skill leads with what it cannot know. Every scout keeps what it confirmed strictly apart from what it could not establish. And every run ends with a receipt whose `human` field starts at `pending` and can only be set by a person. See [`skills/TRACEABILITY.md`](skills/TRACEABILITY.md).
@@ -79,7 +79,7 @@ Point any MCP client at [`mcp/server.mjs`](mcp/server.mjs). Claude Desktop, Clau
 claude mcp add m3n0ko0g-skills -- node ./mcp/server.mjs
 ```
 
-Four tools: `list_skills` (the audit pass comes back in run order), `get_skill`, `search_skills` (describe the problem, get the skill), and `new_receipt` (a compliant receipt with a fresh id and a UTC timestamp, `human` already at `pending`). Every skill is also a resource at `skill://<name>`.
+Five tools: `list_skills` (the audit pass comes back in run order), `get_skill`, `search_skills` (describe the problem, get the skill), `new_receipt` (a compliant receipt with a fresh id and a UTC timestamp, `human` already at `pending`), and `get_receipt_tool` (the receipt code in Python or TypeScript, returned as text to read before you save it). Every skill is also a resource at `skill://<name>`.
 
 ```
 $ node mcp/server.mjs --list
