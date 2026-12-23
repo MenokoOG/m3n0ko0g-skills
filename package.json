@@ -1,6 +1,6 @@
 {
   "name": "m3n0ko0g-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Twelve skills, an MCP server and two scouts for auditing the AI systems assembled 2021-2026 that nobody inside can explain, audit, or sign off on. Zero dependencies.",
   "license": "Apache-2.0",
   "private": true,

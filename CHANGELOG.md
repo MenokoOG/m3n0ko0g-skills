@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- MCP tool `get_receipt_tool`. It returns the receipt source in Python or
+  TypeScript as text, so the code is read before anyone saves it. The server
+  takes a language, never a path, and does not write or run the file.
+- The MCP bundle now carries `skills/receipt/`.
+
+### Changed
+
+- The receipt code moved from `tools/receipt/` to `skills/receipt/`. Links to
+  the old folder need updating.
+
 ### Changed
 
 - Agent project files (`PROJECT.md`, `log/`) are no longer tracked. They stay local and are listed in `.git/info/exclude`. Earlier commits still hold them in history.

@@ -27,9 +27,9 @@ Hand-maintained on purpose. When keeping it current by hand starts to hurt, that
 
 | Name | Version | Status | Language | What it does |
 |---|---|---|---|---|
-| `tools/receipt` | 0.1.0 | released | Python 3.10+ | Write, stream and audit skill receipts. No dependencies. |
-| `tools/receipt` | 0.1.0 | released | TypeScript / Node 18+ | Same convention. No dependencies. |
-| `mcp/` | 0.1.0 | released | Node 18+ | MCP server for the skills library. |
+| `skills/receipt` | 0.1.0 | released | Python 3.10+ | Write, stream and audit skill receipts. No dependencies. |
+| `skills/receipt` | 0.1.0 | released | TypeScript / Node 18+ | Same convention. No dependencies. |
+| `mcp/` | 1.1.0 | released | Node 18+ | MCP server for the skills library. |
 | `scouts/` | 0.1.0 | released | Python and TypeScript | Read-only scanners that give the skills evidence to work from. |
 
 ## Games
